@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Abarrotes</title>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora</h1>
+
+        <!-- Formulario Triángulo -->
+        <div id="triangulo" class="formulario">
+            <h3>Cálculo del Área del Triángulo</h3>
+            <label>Base:</label>
+            <input type="number" id="base" placeholder="Ingresa la base">
+            <label>Altura:</label>
+            <input type="number" id="altura" placeholder="Ingresa la altura">
+            <button onclick="calcularTriangulo()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiar('triangulo')">Limpiar</button>
+            <div id="error-triangulo" class="error"></div>
+            <div id="resultado-triangulo" class="resultado"></div>
+        </div>
+
+        <!-- Formulario Esfera -->
+        <div id="esfera" class="formulario">
+            <h3>Cálculo del Volumen de la Esfera</h3>
+            <label>Radio:</label>
+            <input type="number" id="radio" placeholder="Ingresa el radio">
+            <button onclick="calcularEsfera()">Calcular</button>
+            <button class="btn-limpiar" onclick="limpiar('esfera')">Limpiar</button>
+            <div id="error-esfera" class="error"></div>
+            <div id="resultado-esfera" class="resultado"></div>
+        </div>
+
+        <!-- Formulario Conversión -->
+        <div id="conversion" class="formulario">
+            <h3>Conversión de Pesos a Dólares</h3>
+            <label>Cantidad (Pesos):</label>
+            <input type="number" id="pesos" placeholder="Ingresa los pesos">
+            <label>Tipo de cambio:</label>
+            <input type="number" id="tipo-cambio" placeholder="Ej: 17.26" value="17.26">
+            <button onclick="calcularConversion()">Convertir</button>
+            <button class="btn-limpiar" onclick="limpiar('conversion')">Limpiar</button>
+            <div id="error-conversion" class="error"></div>
+            <div id="resultado-conversion" class="resultado"></div>
+        </div>
+    </div>
+
+    <script>
+        // Función para mostrar el formulario seleccionado
+        function mostrarFormulario(tipo) {
+            // Ocultar todos los formularios
+            document.getElementById('triangulo').classList.remove('activo');
+            document.getElementById('esfera').classList.remove('activo');
+            document.getElementById('conversion').classList.remove('activo');
+            
+            // Mostrar el formulario seleccionado
+            document.getElementById(tipo).classList.add('activo');
+            
+            // Limpiar errores y resultados
+            document.getElementById('error-' + tipo).classList.remove('mostrar');
+            document.getElementById('resultado-' + tipo).classList.remove('mostrar');
+        }
+
+        // Calcular área del triángulo
+        function calcularTriangulo() {
+            const base = Number(document.getElementById('base').value);
+            const altura = Number(document.getElementById('altura').value);
+            const errorDiv = document.getElementById('error-triangulo');
+            const resultadoDiv = document.getElementById('resultado-triangulo');
+            
+            // Limpiar mensajes previos
+            errorDiv.classList.remove('mostrar');
+            resultadoDiv.classList.remove('mostrar');
+            
+            // Validar datos
+            if (base === '' || altura === '' || isNaN(base) || isNaN(altura)) {
+                errorDiv.textContent = 'Error: Ingresa valores numéricos válidos';
+                errorDiv.classList.add('mostrar');
+                return;
+            }
+            
+            if (base <= 0 || altura <= 0) {
+                errorDiv.textContent = 'Error: Los valores deben ser mayores a 0';
+                errorDiv.classList.add('mostrar');
+                return;
+            }
+            
+            // Calcular
+            const area = (base * altura) / 2;
+            
+            // Mostrar resultado
+            resultadoDiv.textContent = 'Área del triángulo: ' + area.toFixed(2) + ' unidades²';
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        // Calcular volumen de la esfera
+        function calcularEsfera() {
+            const radio = Number(document.getElementById('radio').value);
+            const errorDiv = document.getElementById('error-esfera');
+            const resultadoDiv = document.getElementById('resultado-esfera');
+            
+            // Limpiar mensajes previos
+            errorDiv.classList.remove('mostrar');
+            resultadoDiv.classList.remove('mostrar');
+            
+            // Validar datos
+            if (radio === '' || isNaN(radio)) {
+                errorDiv.textContent = 'Error: Ingresa un valor numérico válido';
+                errorDiv.classList.add('mostrar');
+                return;
+            }
+            
+            if (radio <= 0) {
+                errorDiv.textContent = 'Error: El radio debe ser mayor a 0';
+                errorDiv.classList.add('mostrar');
+                return;
+            }
+            
+            // Calcular: V = (4/3) * π * r³
+            const volumen = (4/3) * Math.PI * Math.pow(radio, 3);
+            
+            // Mostrar resultado
+            resultadoDiv.textContent = 'Volumen de la esfera: ' + volumen.toFixed(2) + ' unidades³';
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        // Calcular conversión de pesos a dólares
+        function calcularConversion() {
+            const pesos = Number(document.getElementById('pesos').value);
+            const tipoCambio = Number(document.getElementById('tipo-cambio').value);
+            const errorDiv = document.getElementById('error-conversion');
+            const resultadoDiv = document.getElementById('resultado-conversion');
+            
+            // Limpiar mensajes previos
+            errorDiv.classList.remove('mostrar');
+            resultadoDiv.classList.remove('mostrar');
+            
+            // Validar datos
+            if (pesos === '' || tipoCambio === '' || isNaN(pesos) || isNaN(tipoCambio)) {
+                errorDiv.textContent = 'Error: Ingresa valores numéricos válidos';
+                errorDiv.classList.add('mostrar');
+                return;
+            }
+            
+            if (pesos < 0 || tipoCambio <= 0) {
+                errorDiv.textContent = 'Error: Los valores deben ser mayores a 0';
+                errorDiv.classList.add('mostrar');
+                return;
+            }
+            
+            // Calcular
+            const dolares = pesos / tipoCambio;
+            
+            // Mostrar resultado
+            resultadoDiv.textContent = pesos.toFixed(2) + ' pesos = $' + dolares.toFixed(2) + ' USD';
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        // Función para limpiar campos
+        function limpiar(tipo) {
+            if (tipo === 'triangulo') {
+                document.getElementById('base').value = '';
+                document.getElementById('altura').value = '';
+            } else if (tipo === 'esfera') {
+                document.getElementById('radio').value = '';
+            } else if (tipo === 'conversion') {
+                document.getElementById('pesos').value = '';
+                document.getElementById('tipo-cambio').value = '17.26';
+            }
+            
+            // Limpiar resultados y errores
+            document.getElementById('error-' + tipo).classList.remove('mostrar');
+            document.getElementById('resultado-' + tipo).classList.remove('mostrar');
+        }
+    </script>
+</body>
+</html>

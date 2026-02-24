@@ -1,0 +1,467 @@
+/**
+ * Estilos para la Calculadora Web Inteligente
+ * Diseño responsivo y moderno
+ */
+
+/* ==================== VARIABLES GLOBALES ==================== */
+:root {
+    --color-primario: #3498db;
+    --color-primario-oscuro: #2980b9;
+    --color-exito: #2ecc71;
+    --color-error: #e74c3c;
+    --color-fondo: #ecf0f1;
+    --color-fondo-oscuro: #34495e;
+    --color-texto: #2c3e50;
+    --color-borde: #bdc3c7;
+    --espaciado: 1rem;
+    --radio-borde: 8px;
+    --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== ESTILOS GLOBALES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--color-texto);
+    min-height: 100vh;
+    padding: var(--espaciado);
+}
+
+/* ==================== CONTENEDOR PRINCIPAL ==================== */
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--radio-borde);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* ==================== HEADER ==================== */
+header {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+    color: white;
+    padding: 2rem var(--espaciado);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ==================== MAIN ==================== */
+main {
+    padding: 2rem var(--espaciado);
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+section h3 {
+    color: var(--color-primario);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    border-bottom: 3px solid var(--color-primario);
+    padding-bottom: 0.5rem;
+}
+
+.descripcion {
+    color: #7f8c8d;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+/* ==================== SELECTOR DE CÁLCULOS ==================== */
+.selector-seccion h2 {
+    color: var(--color-texto);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.botones-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-selector {
+    padding: 1rem;
+    border: 2px solid var(--color-borde);
+    background: white;
+    color: var(--color-texto);
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra);
+}
+
+.btn-selector:hover {
+    border-color: var(--color-primario);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.2);
+}
+
+.btn-selector.activo {
+    background: var(--color-primario);
+    color: white;
+    border-color: var(--color-primario);
+}
+
+/* ==================== FORMULARIOS ==================== */
+.formulario-seccion {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: var(--radio-borde);
+    margin-bottom: 2rem;
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.formulario-seccion.activa {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.grupo-input {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+input[type="number"]::placeholder {
+    color: #95a5a6;
+}
+
+.error {
+    display: block;
+    color: var(--color-error);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+    min-height: 1.2rem;
+}
+
+/* ==================== BOTONES ==================== */
+.grupo-botones {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn-calcular,
+.btn-limpiar,
+.btn-borrar-historial {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra);
+}
+
+.btn-calcular {
+    background: var(--color-exito);
+    color: white;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn-calcular:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(46, 204, 113, 0.3);
+}
+
+.btn-calcular:active {
+    transform: translateY(0);
+}
+
+.btn-limpiar {
+    background: #95a5a6;
+    color: white;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn-limpiar:hover {
+    background: #7f8c8d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(149, 165, 166, 0.3);
+}
+
+.btn-borrar-historial {
+    background: var(--color-error);
+    color: white;
+    width: 100%;
+}
+
+.btn-borrar-historial:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* ==================== RESULTADOS ==================== */
+.resultado-seccion {
+    background: linear-gradient(135deg, #ecf0f1 0%, #f8f9fa 100%);
+    padding: 1.5rem;
+    border-radius: var(--radio-borde);
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--color-primario);
+}
+
+.resultado-caja {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radio-borde);
+    margin-top: 1rem;
+    border-left: 5px solid var(--color-exito);
+    box-shadow: var(--sombra);
+    animation: slideIn 0.3s ease-in;
+}
+
+.resultado-caja.oculto {
+    display: none;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#resultado-texto {
+    font-size: 1.3rem;
+    color: var(--color-exito);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.detalle {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+.sin-resultado {
+    color: #95a5a6;
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+}
+
+.sin-resultado.oculto {
+    display: none;
+}
+
+/* ==================== HISTORIAL ==================== */
+.historial-seccion {
+    background: #fef5e7;
+    padding: 1.5rem;
+    border-radius: var(--radio-borde);
+    border-left: 5px solid #f39c12;
+}
+
+.historial-caja {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radio-borde);
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--sombra);
+    border-left: 5px solid #f39c12;
+    line-height: 1.6;
+}
+
+.sin-datos {
+    color: #95a5a6;
+    text-align: center;
+    font-style: italic;
+}
+
+.historial-caja strong {
+    color: var(--color-primario);
+}
+
+.historial-caja small {
+    color: #7f8c8d;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background: var(--color-fondo-oscuro);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ==================== MEDIA QUERIES - RESPONSIVO ==================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    main {
+        padding: 1.5rem var(--espaciado);
+    }
+
+    .botones-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .grupo-botones {
+        flex-direction: column;
+    }
+
+    .btn-calcular,
+    .btn-limpiar {
+        width: 100%;
+    }
+
+    section h3 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .contenedor {
+        border-radius: 0;
+    }
+
+    header {
+        padding: 1.5rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    section {
+        margin-bottom: 1.5rem;
+    }
+
+    section h3 {
+        font-size: 1.1rem;
+    }
+
+    .formulario-seccion,
+    .resultado-seccion,
+    .historial-seccion {
+        padding: 1rem;
+    }
+
+    .grupo-input {
+        margin-bottom: 1rem;
+    }
+
+    input[type="number"] {
+        padding: 0.6rem;
+    }
+
+    .descripcion {
+        font-size: 0.9rem;
+    }
+
+    footer {
+        font-size: 0.8rem;
+        padding: 1rem;
+    }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 320px) {
+    header h1 {
+        font-size: 1.3rem;
+    }
+
+    section h3 {
+        font-size: 1rem;
+    }
+
+    label {
+        font-size: 0.95rem;
+    }
+
+    input[type="number"] {
+        font-size: 16px; /* Evita zoom en móviles */
+    }
+}

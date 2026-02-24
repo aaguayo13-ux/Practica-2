@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <header>
+            <h1>📊 Calculadora Web Inteligente</h1>
+            <p>Integración de cálculos matemáticos y conversión de divisas</p>
+        </header>
+
+        <main>
+            <!-- SELECTOR DE TIPO DE CÁLCULO -->
+            <section class="selector-seccion">
+                <h2>Selecciona el tipo de cálculo</h2>
+                <div class="botones-selector">
+                    <button class="btn-selector activo" data-type="triangulo">
+                        📐 Área del Triángulo
+                    </button>
+                    <button class="btn-selector" data-type="esfera">
+                        🔵 Volumen de la Esfera
+                    </button>
+                    <button class="btn-selector" data-type="divisas">
+                        💱 Conversión de Divisas
+                    </button>
+                </div>
+            </section>
+
+            <!-- ÁREA DEL TRIÁNGULO -->
+            <section id="triangulo" class="formulario-seccion activa">
+                <h3>Cálculo del Área del Triángulo</h3>
+                <p class="descripcion">Fórmula: Área = (Base × Altura) / 2</p>
+                
+                <div class="grupo-input">
+                    <label for="base">Base (cm):</label>
+                    <input type="number" id="base" placeholder="Ingrese la base" min="0" step="0.01">
+                    <span class="error" id="error-base"></span>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="altura">Altura (cm):</label>
+                    <input type="number" id="altura" placeholder="Ingrese la altura" min="0" step="0.01">
+                    <span class="error" id="error-altura"></span>
+                </div>
+
+                <div class="grupo-botones">
+                    <button class="btn-calcular" onclick="calcularTriangulo()">Calcular Área</button>
+                    <button class="btn-limpiar" onclick="limpiarCampos()">Limpiar</button>
+                </div>
+            </section>
+
+            <!-- VOLUMEN DE LA ESFERA -->
+            <section id="esfera" class="formulario-seccion">
+                <h3>Cálculo del Volumen de la Esfera</h3>
+                <p class="descripcion">Fórmula: Volumen = (4/3) × π × r³</p>
+                
+                <div class="grupo-input">
+                    <label for="radio">Radio (cm):</label>
+                    <input type="number" id="radio" placeholder="Ingrese el radio" min="0" step="0.01">
+                    <span class="error" id="error-radio"></span>
+                </div>
+
+                <div class="grupo-botones">
+                    <button class="btn-calcular" onclick="calcularEsfera()">Calcular Volumen</button>
+                    <button class="btn-limpiar" onclick="limpiarCampos()">Limpiar</button>
+                </div>
+            </section>
+
+            <!-- CONVERSIÓN DE DIVISAS -->
+            <section id="divisas" class="formulario-seccion">
+                <h3>Conversión de Pesos Mexicanos a Dólares</h3>
+                <p class="descripcion">Convierte cantidad de pesos (MXN) a dólares estadounidenses (USD)</p>
+                
+                <div class="grupo-input">
+                    <label for="pesos">Cantidad en Pesos (MXN):</label>
+                    <input type="number" id="pesos" placeholder="Ingrese la cantidad en pesos" min="0" step="0.01">
+                    <span class="error" id="error-pesos"></span>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="tipoCambio">Tipo de Cambio (MXN/USD):</label>
+                    <input type="number" id="tipoCambio" placeholder="Tipo de cambio" min="0" step="0.01" value="17.26">
+                    <span class="error" id="error-tipoCambio"></span>
+                </div>
+
+                <div class="grupo-botones">
+                    <button class="btn-calcular" onclick="calcularDivisas()">Convertir</button>
+                    <button class="btn-limpiar" onclick="limpiarCampos()">Limpiar</button>
+                </div>
+            </section>
+
+            <!-- ÁREA DE RESULTADOS -->
+            <section class="resultado-seccion">
+                <h3>Resultado</h3>
+                <div id="resultado" class="resultado-caja oculto">
+                    <p id="resultado-texto"></p>
+                    <p id="resultado-detalle" class="detalle"></p>
+                </div>
+                <div id="sin-resultado" class="sin-resultado">
+                    Completa los campos y calcula para ver el resultado aquí
+                </div>
+            </section>
+
+            <!-- HISTORIAL -->
+            <section class="historial-seccion">
+                <h3>📝 Último Cálculo Realizado</h3>
+                <div id="historial" class="historial-caja">
+                    <p id="historial-texto" class="sin-datos">No hay cálculos guardados aún</p>
+                </div>
+                <button class="btn-borrar-historial" onclick="borrarHistorial()">Borrar Historial</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Calculadora Web Inteligente | Desarrollado con HTML, CSS y JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
